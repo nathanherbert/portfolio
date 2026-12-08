@@ -151,7 +151,7 @@ a {
 
 .skip-link:focus { transform: translateY(0); z-index: 60; }
 
-.stage-section :focus-visible { outline-color: var(--green); }
+.alternance-section :focus-visible { outline-color: var(--green); }
 
 .terminal-input:focus-visible { outline: 1px solid var(--green); outline-offset: 2px; }
 
@@ -865,7 +865,7 @@ a {
   font-size: clamp(28px, 4vw, 56px);
 }
 
-.stage-title-size {
+.alternance-title-size {
   font-size: clamp(32px, 5vw, 64px);
 }
 
