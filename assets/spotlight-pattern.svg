@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="114" viewBox="0 0 690 114">
+  <defs>
+    <text id="line" y="36" font-family="monospace" font-size="32" font-weight="700" fill="#000" textLength="671" lengthAdjust="spacing">NH / LINUX / TCP/IP / CTF / SISR /</text>
+  </defs>
+  <use href="#line"/>
+  <use href="#line" x="-112" y="57"/>
+  <use href="#line" x="578" y="57"/>
+</svg>

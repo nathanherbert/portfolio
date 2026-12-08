@@ -2,19 +2,25 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Suivre les sujets qui peuvent changer ma façon d’administrer et de sécuriser une infrastructure.">
+    <meta name="description" content="Mes sujets de veille en BTS SIO SISR, du pentesting en labo à l’analyse réseau, en passant par les alertes cyber et les agents IA.">
     <meta property="og:title" content="Veille | Portfolio Nathan Herbert">
-    <meta property="og:description" content="Suivre les sujets qui peuvent changer ma façon d’administrer et de sécuriser une infrastructure.">
+    <meta property="og:description" content="Mes sujets de veille en BTS SIO SISR, du pentesting en labo à l’analyse réseau, en passant par les alertes cyber et les agents IA.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Portfolio Nathan Herbert">
+    <link rel="canonical" href="https://nathanherbert.github.io/portfolio/veille/">
+    <meta property="og:url" content="https://nathanherbert.github.io/portfolio/veille/">
+    <meta property="og:image" content="https://nathanherbert.github.io/portfolio/assets/apercu-portfolio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:alt" content="Accueil du portfolio de Nathan Herbert, étudiant en BTS SIO SISR en recherche d’alternance.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="theme-color" content="#f2efeb">
     <title>Veille | Portfolio Nathan Herbert</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/site.js" defer=""></script>
   </head>
@@ -22,15 +28,15 @@
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-paper">
       <a href="#main-content" class="skip-link">Aller au contenu</a>
       <div class="flex h-11 items-center justify-between gap-4 px-5 text-11px tracking-wide tablet-px-10">
-        <a class="shrink-0 font-medium hover-underline" href="../index.html">NATHAN·HERBERT</a>
+        <a class="shrink-0 font-medium hover-underline" href="../">NATHAN·HERBERT</a>
         <nav aria-label="Navigation principale" class="hidden items-center gap-5 desktop-flex header-navigation">
-          <a class="nav-link" href="../index.html">Accueil</a>
-          <a class="nav-link" href="../parcours/index.html">Parcours</a>
-          <a class="nav-link" href="../competences/index.html">Compétences</a>
-          <a class="nav-link" href="../outils/index.html">Outils</a>
-          <a class="nav-link" href="../projets/index.html">Projets</a>
-          <a aria-current="page" class="nav-link nav-active" href="../veille/index.html">Veille</a>
-          <a class="nav-link" href="../contact/index.html">Contact</a>
+          <a class="nav-link" href="../">Accueil</a>
+          <a class="nav-link" href="../parcours/">Parcours</a>
+          <a class="nav-link" href="../competences/">Compétences</a>
+          <a class="nav-link" href="../outils/">Outils</a>
+          <a class="nav-link" href="../projets/">Projets</a>
+          <a aria-current="page" class="nav-link nav-active" href="../veille/">Veille</a>
+          <a class="nav-link" href="../contact/">Contact</a>
         </nav>
         <span class="hidden shrink-0 tabular-nums text-muted small-inline desktop-hidden wide-inline">Île-de-France — <time data-clock=""></time></span>
         <button type="button" aria-expanded="false" aria-controls="mobile-navigation" class="border px-3 py-1 uppercase desktop-hidden" hidden="" data-label-closed="Menu" data-label-open="Fermer">Menu</button>
@@ -40,212 +46,93 @@
       <div class="page-heading">
         <p class="eyebrow">05 — BTS SIO SISR</p>
         <h1 class="display-title">Veille technologique</h1>
-        <p class="page-intro">Suivre les sujets qui peuvent changer ma façon d’administrer et de sécuriser une infrastructure.</p>
+        <p class="page-intro">Mes sujets de veille en BTS SIO SISR, du pentesting en labo à l’analyse réseau, en passant par les alertes cyber et les agents IA.</p>
       </div>
-      <section class="editorial-section">
-        <h2 class="section-title">Ma méthode de veille</h2>
+      <p class="page-heading border-t compact-section text-12px text-muted">Dernière mise à jour le <time datetime="2026-12-08">8 décembre 2026</time>.</p>
+      <article class="editorial-section" id="pentesting">
+        <p class="eyebrow">01 — Pentesting</p>
         <div>
-          <p class="reading-copy">Une méthode que je mets en place pendant le BTS : partir d’une question, croiser les sources, puis garder une note utile à mes projets.</p>
-          <ol class="numbered-list mt-6">
-            <li>Consulter des sources spécialisées et les publications du CERT-FR / de l’ANSSI.</li>
-            <li>Revenir à la documentation des éditeurs et constructeurs.</li>
-            <li>Suivre les dépôts GitHub, blogs sécurité et communautés techniques.</li>
-            <li>Organiser les lectures avec des flux RSS lorsque c’est pertinent.</li>
-            <li>Noter la date, la source, les limites et les conséquences pratiques.</li>
-          </ol>
-        </div>
-      </section>
-      <p class="page-heading border-t compact-section text-12px text-muted">Six sujets de démonstration, rédigés le 8 octobre 2026. Ce sont des pistes de veille, pas des actualités vérifiées ni des articles déjà consultés.</p>
-      <article class="editorial-section">
-        <div>
-          <p class="eyebrow">01 — IA / sécurité</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Intelligence artificielle et cybersécurité</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : explorer l’assistance à l’analyse technique et la vérification des réponses produites par un modèle.</p>
+          <h2 class="section-title">Pentesting et hacking éthique</h2>
+          <p class="reading-copy mt-6">Je m’entraîne sur Root-Me et TryHackMe. Dans les exercices web, je lis le code source HTML et j’examine les en-têtes HTTP pour comprendre ce que le navigateur reçoit. J’ai aussi configuré une VM Kali Linux dans VirtualBox pour mes exercices.</p>
           <dl class="mt-8 space-y-5">
             <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Ce sujet rejoint mon expérimentation d’assistant local pour Nmap et Burp.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Étudier comment utiliser une assistance sans perdre la maîtrise des données et du diagnostic.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>LLM local</li><li>RAG</li><li>Nmap</li><li>Burp Suite</li></ul></dd>
+              <dt class="eyebrow">Ce que je suis</dt>
+              <dd class="mt-2">Je m’intéresse aux environnements de labo. J’ai commencé à comparer une VM Kali avec des environnements conteneurisés comme Exegol pour comprendre ce que chaque option change dans mon installation.</dd>
             </div>
             <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Documentation des modèles et des outils ; publications ANSSI à sélectionner.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
+              <dt class="eyebrow">Mes plateformes de pratique</dt>
+              <dd class="mt-2"><a class="text-link" href="https://www.root-me.org/Nathan-IT-BTS">Mon profil Root-Me</a> · <a class="text-link" href="https://tryhackme.com/">TryHackMe</a> · <a class="text-link" href="../projets/root-me-ctf/">Mon projet Root-Me / CTF</a></dd>
             </div>
           </dl>
         </div>
       </article>
-      <article class="editorial-section">
+      <article class="editorial-section" id="failles-critiques">
+        <p class="eyebrow">02 — Alertes cyber</p>
         <div>
-          <p class="eyebrow">02 — Menaces / défense</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Évolution des ransomwares</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : étudier les scénarios d’infection, les sauvegardes et la préparation d’une restauration.</p>
+          <h2 class="section-title">Failles critiques et actualité cyber</h2>
+          <p class="reading-copy mt-6">En novembre 2026, j’ai mis en place un récapitulatif quotidien de l’actualité cyber et des alertes sur les failles critiques. Début décembre, j’ai transféré ce suivi vers mon agent de veille Sentinelle.</p>
           <dl class="mt-8 space-y-5">
             <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Je veux relier les menaces aux choix d’administration de mon homelab.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Identifier les questions à poser sur les droits, l’isolation et les sauvegardes.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>Sauvegardes</li><li>Windows</li><li>Linux</li><li>Segmentation</li></ul></dd>
+              <dt class="eyebrow">Ce que je cherche dans une alerte</dt>
+              <dd class="mt-2">Quand une faille est signalée, je veux pouvoir retrouver le produit touché, les versions concernées et la réponse de l’éditeur. Ce sont les informations qui m’aident à comprendre si une alerte concerne un outil que je connais.</dd>
             </div>
             <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Guides ANSSI et bulletins CERT-FR à consulter.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
+              <dt class="eyebrow">Organismes cités dans les résumés reçus</dt>
+              <dd class="mt-2"><a class="text-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA · Catalogue KEV</a> · <a class="text-link" href="https://msrc.microsoft.com/update-guide/">Microsoft · Bulletins de sécurité</a></dd>
             </div>
           </dl>
         </div>
       </article>
-      <article class="editorial-section">
+      <article class="editorial-section" id="securite-reseaux">
+        <p class="eyebrow">03 — Réseaux</p>
         <div>
-          <p class="eyebrow">03 — Systèmes / Linux</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Sécurité des systèmes Linux</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : comparer les pratiques de gestion des comptes, des permissions et des services exposés.</p>
+          <h2 class="section-title">Sécurité des réseaux Wi-Fi et Ethernet</h2>
+          <p class="reading-copy mt-6">J’ai résolu le challenge Root-Me « FTP – Authentification » en analysant une capture avec Wireshark. L’exercice m’a permis de suivre les échanges entre un client et un serveur FTP.</p>
           <dl class="mt-8 space-y-5">
             <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Ubuntu est mon environnement de pratique et une base de mes projets.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Construire une checklist de configuration et de maintenance adaptée à un serveur de laboratoire.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>Ubuntu</li><li>SSH</li><li>Permissions</li><li>Services</li></ul></dd>
+              <dt class="eyebrow">Ce que je suis</dt>
+              <dd class="mt-2">J’ai étudié l’usurpation ARP sur Raspberry Pi dans le cadre d’un projet scolaire en équipe. Côté Wi-Fi, j’ai fait des recherches sur les cartes réseau ALFA. Je suis les nouveautés de Wireshark pour progresser dans l’analyse de trafic.</dd>
             </div>
             <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Documentation Ubuntu et guides de sécurisation Linux à lire.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
+              <dt class="eyebrow">Références</dt>
+              <dd class="mt-2"><a class="text-link" href="https://www.wireshark.org/docs/">Wireshark · Documentation et notes de version</a> · <a class="text-link" href="https://www.root-me.org/Nathan-IT-BTS">Mon profil Root-Me</a></dd>
             </div>
           </dl>
         </div>
       </article>
-      <article class="editorial-section">
+      <article class="editorial-section" id="agents-ia">
+        <p class="eyebrow">04 — Automatisation</p>
         <div>
-          <p class="eyebrow">04 — Web / sécurité</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Vulnérabilités web : apprendre à les suivre</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : apprendre à lire un avis de sécurité et à distinguer une faille documentée d’une hypothèse de challenge.</p>
+          <h2 class="section-title">Agents IA et automatisation</h2>
+          <p class="reading-copy mt-6">J’ai créé plusieurs agents spécialisés et configuré des routines. J’ai utilisé Grok Bot, puis transféré mes agents vers Dots. Sentinelle me sert à regrouper ma veille cyber.</p>
           <dl class="mt-8 space-y-5">
             <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Je travaille l’analyse HTTP et les challenges web sur Root Me.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Savoir identifier les versions concernées et les actions à vérifier, sans inventer de CVE.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>HTTP</li><li>Burp Suite</li><li>Applications web</li></ul></dd>
+              <dt class="eyebrow">Ce que je compare</dt>
+              <dd class="mt-2">Je regarde quel modèle un agent peut utiliser, où il peut être hébergé et comment planifier une routine. OpenBot et Hermes font partie des outils sur lesquels je me suis renseigné.</dd>
             </div>
             <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Avis éditeurs, CERT-FR et documentation OWASP à sélectionner.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
-            </div>
-          </dl>
-        </div>
-      </article>
-      <article class="editorial-section">
-        <div>
-          <p class="eyebrow">05 — Architecture / accès</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Zero Trust</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : découvrir les questions d’identité, de contrôle d’accès et de vérification dans une infrastructure.</p>
-          <dl class="mt-8 space-y-5">
-            <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Je souhaite mieux comprendre ce qui autorise un utilisateur ou un service à accéder à une ressource.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Relier les notions d’accès aux comptes, aux services et à la segmentation étudiés en SISR.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>Identités</li><li>Contrôle d’accès</li><li>Segmentation</li></ul></dd>
-            </div>
-            <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Documentation d’architecture NIST et ANSSI à consulter.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
-            </div>
-          </dl>
-        </div>
-      </article>
-      <article class="editorial-section">
-        <div>
-          <p class="eyebrow">06 — Cloud / infrastructure</p>
-          <p class="mt-3 text-11px">Sujet de démonstration</p>
-          <p class="mt-2 text-11px text-muted">Rédigé le <time datetime="2026-10-08">08.10.2026</time></p>
-        </div>
-        <div class="min-w-0">
-          <h2 class="section-title">Sécurité des infrastructures cloud</h2>
-          <p class="reading-copy mt-6">Sujet de démonstration : explorer la configuration des droits, des journaux et des ressources exposées dans un environnement cloud.</p>
-          <dl class="mt-8 space-y-5">
-            <div>
-              <dt class="eyebrow">Pourquoi je m’y intéresse</dt>
-              <dd class="mt-2">Comparer les questions de sécurité d’un homelab à celles d’une infrastructure hébergée.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Lien avec le SISR</dt>
-              <dd class="mt-2">Préparer mes bases sur les responsabilités, les configurations et la surveillance.</dd>
-            </div>
-            <div>
-              <dt class="eyebrow">Technologies concernées</dt>
-              <dd><ul class="tag-list mt-3"><li>IAM</li><li>Journalisation</li><li>Réseaux cloud</li><li>Stockage</li></ul></dd>
-            </div>
-            <div class="border-t pt-5">
-              <dt class="eyebrow">Source à documenter</dt>
-              <dd class="mt-2 text-12px text-muted">Documentation sécurité des fournisseurs cloud à comparer.<br>Une référence précise et sa date de consultation seront ajoutées après lecture.</dd>
+              <dt class="eyebrow">Outil exploré</dt>
+              <dd class="mt-2"><a class="text-link" href="https://openbot.run/fr">OpenBot</a></dd>
             </div>
           </dl>
         </div>
       </article>
     </main>
     <footer class="site-footer">
-      <p class="eyebrow">Un stage, un projet, une question ?</p>
-      <a class="font-display mt-4 inline-block footer-title-size font-bold-display leading-tight tracking-tight underline decoration-1 underline-offset-8" href="../contact/index.html">Me contacter →</a>
-      <nav aria-label="Portfolio Nathan Herbert" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-5">
-        <a class="text-11px uppercase hover-underline" href="../index.html">Accueil</a>
-        <a class="text-11px uppercase hover-underline" href="../parcours/index.html">Parcours</a>
-        <a class="text-11px uppercase hover-underline" href="../competences/index.html">Compétences</a>
-        <a class="text-11px uppercase hover-underline" href="../outils/index.html">Outils</a>
-        <a class="text-11px uppercase hover-underline" href="../projets/index.html">Projets</a>
-        <a class="text-11px uppercase hover-underline" href="../veille/index.html">Veille</a>
-        <a class="text-11px uppercase hover-underline" href="../contact/index.html">Contact</a>
+      <p class="eyebrow">Une alternance, un stage, une question ?</p>
+      <a class="font-display mt-4 inline-block footer-title-size font-bold-display leading-tight tracking-tight underline decoration-1 underline-offset-8" href="../contact/">Me contacter →</a>
+      <nav aria-label="Navigation de pied de page" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-5">
+        <a class="text-11px uppercase hover-underline" href="../">Accueil</a>
+        <a class="text-11px uppercase hover-underline" href="../parcours/">Parcours</a>
+        <a class="text-11px uppercase hover-underline" href="../competences/">Compétences</a>
+        <a class="text-11px uppercase hover-underline" href="../outils/">Outils</a>
+        <a class="text-11px uppercase hover-underline" href="../projets/">Projets</a>
+        <a class="text-11px uppercase hover-underline" href="../veille/">Veille</a>
+        <a class="text-11px uppercase hover-underline" href="../contact/">Contact</a>
       </nav>
-      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t pt-4 text-10px tracking-wide text-muted">
+      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t pt-4 text-11px tracking-wide text-muted">
         <span>© 2026 NATHAN HERBERT</span>
-        <span>Composé en JetBrains Mono &amp; Inter — systèmes, réseaux et cybersécurité.</span>
+        <span>Hébergé sur GitHub Pages.</span>
       </div>
     </footer>
   </body>

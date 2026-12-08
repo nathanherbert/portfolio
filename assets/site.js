@@ -1,10 +1,13 @@
 // Textes des interactions
 const TERMINAL_REPLIES = {
-  "help": "commandes disponibles :\n  whoami      qui je suis\n  projets     liste des projets\n  skills      compétences principales\n  stage       infos sur ma recherche de stage\n  contact     comment me joindre\n  clear       nettoyer le terminal",
-  "whoami": "nathan — 18 ans — BTS SIO SISR — futur pentester.\nobjectif : cybersécurité offensive & défensive.",
-  "skills": "linux · réseaux (osi, tcp/ip) · virtualisation · nmap · burp suite\nhtml/css · react · typescript · python (bases) · git",
-  "stage": "recherche : stage bts sio sisr — 24 mai → 2 juillet 2027\nzone : paris / val-de-marne / champs-sur-marne / est parisien",
-  "contact": "coordonnées en cours de configuration — voir la page contact",
+  "help": "commandes disponibles :\n  whoami                          qui je suis\n  cat /etc/formation              ma formation\n  systemctl status objectif       mon objectif\n  uptime                          ma progression\n  projets                         liste des projets\n  skills                          compétences principales\n  stage                           mes disponibilités\n  contact                         comment me joindre\n  clear                           nettoyer le terminal\n\n↑ / ↓ : historique des commandes",
+  "whoami": "nathan — étudiant en BTS SIO SISR.\nobjectif : administration systèmes et réseaux, avec un intérêt pour la cybersécurité.",
+  "cat /etc/formation": "BTS SIO option SISR — Lycée René-Descartes, Champs-sur-Marne",
+  "systemctl status objectif": "● active — systèmes, réseaux et cybersécurité",
+  "uptime": "apprentissage continu depuis la première ligne de bash",
+  "skills": "linux · réseaux (osi, tcp/ip) · virtualisation · wireshark\nhtml/css · javascript · python (bases) · git",
+  "stage": "alternance : dès janvier 2027, selon le calendrier du CFA ITIS\nstage : du 24 mai au 2 juillet 2027\nzone : paris / val-de-marne / champs-sur-marne / est parisien",
+  "contact": "nathan.herbert.pro@gmail.com\nprofils et CV sur la page Contact",
   "sudo": "nathan n’est pas dans le fichier sudoers. Cet incident sera signalé.",
   "rm": "tentative détectée. loggée. jugée.",
   "rm -rf /": "tentative détectée. loggée. jugée."
@@ -14,30 +17,28 @@ const TERMINAL_PROJECTS = [
   "02/ ia locale pour la cyber",
   "03/ thinkpad sous linux",
   "04/ ubuntu + hyprland",
-  "05/ lab root me / ctf",
+  "05/ lab root-me / ctf",
   "06/ ce portfolio"
 ];
-const TERMINAL_UNKNOWN = ": commande introuvable — tape « help »";
-const CONTACT_MESSAGES = {
-  "sending": "Envoi en cours…",
-  "loading": "Validation du message en cours…",
-  "success": "Votre message a été envoyé.",
-  "demoSuccess": "Démonstration terminée : le formulaire est valide. Aucun message n’a été envoyé.",
-  "error": "L’envoi a échoué. Veuillez réessayer.",
-  "invalid": "Veuillez corriger les champs indiqués."
-};
-
+const TERMINAL_UNKNOWN = ": commande introuvable — saisir « help »";
 // Navigation et horloge
 function initializeHeader(header) {
   const clock = header.querySelector('[data-clock]');
-  const format = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'medium' });
+  const format = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'medium', timeZone: 'Europe/Paris' });
+  let clockTimer;
   function updateClock() {
     const time = format.format(new Date());
     clock.textContent = time;
     clock.dateTime = time;
   }
-  updateClock();
-  setInterval(updateClock, 1000);
+  function syncClock() {
+    clearInterval(clockTimer);
+    if (document.hidden) return;
+    updateClock();
+    clockTimer = setInterval(updateClock, 1000);
+  }
+  syncClock();
+  document.addEventListener('visibilitychange', syncClock);
 
   const button = header.querySelector('[aria-controls="mobile-navigation"]');
   const navigation = header.querySelector('.header-navigation').cloneNode(true);
@@ -55,6 +56,9 @@ function initializeHeader(header) {
   button.addEventListener('click', () => setOpen(!navigation.isConnected));
   navigation.addEventListener('click', event => {
     if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (navigation.isConnected && !header.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && navigation.isConnected) {
@@ -250,10 +254,17 @@ function initializeTerminal(terminal) {
   const input = form.querySelector('input');
   const body = form.parentElement;
   const cursor = body.querySelector('.caret-blink');
-  const bootLines = [...body.querySelectorAll(':scope > p')];
+  const bootLines = [...body.querySelectorAll(':scope > p')].map(line => {
+    const command = line.hasAttribute('data-command') ? line.lastChild : null;
+    return { line, command, commandText: command?.nodeValue };
+  });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const replies = TERMINAL_REPLIES;
   const projects = TERMINAL_PROJECTS;
+  const history = [];
+  let historyIndex = 0;
+  let draft = '';
+  let bootPending = true;
   let booting = false;
 
   function scrollToPrompt() {
@@ -261,13 +272,19 @@ function initializeTerminal(terminal) {
   }
 
   function finishBoot() {
+    bootPending = false;
     booting = false;
+    observer.disconnect();
     cursor.hidden = true;
-    form.hidden = false;
+    for (const { line, command, commandText } of bootLines) {
+      line.hidden = false;
+      if (command) command.nodeValue = commandText;
+    }
     scrollToPrompt();
   }
 
   async function boot() {
+    if (!bootPending) return;
     if (motion.matches) {
       finishBoot();
       return;
@@ -275,22 +292,17 @@ function initializeTerminal(terminal) {
 
     booting = true;
     cursor.hidden = false;
-    bootLines.forEach(line => { line.hidden = true; });
-    for (const line of bootLines) {
+    bootLines.forEach(({ line }) => { line.hidden = true; });
+    for (const { line, command, commandText } of bootLines) {
       if (!booting) return;
       line.classList.add('chunk-in');
       line.hidden = false;
-      if (!line.hasAttribute('data-command')) continue;
-      const command = line.lastChild;
-      const text = command.nodeValue;
-      for (let index = 1; index <= text.length; index++) {
-        command.nodeValue = text.slice(0, index);
+      if (!command) continue;
+      for (let index = 1; index <= commandText.length; index++) {
+        command.nodeValue = commandText.slice(0, index);
         scrollToPrompt();
         await delay(24);
-        if (!booting) {
-          command.nodeValue = text;
-          return;
-        }
+        if (!booting) return;
       }
       await delay(120);
     }
@@ -298,10 +310,7 @@ function initializeTerminal(terminal) {
   }
 
   motion.addEventListener('change', () => {
-    if (motion.matches && booting) {
-      bootLines.forEach(line => { line.hidden = false; });
-      finishBoot();
-    }
+    if (motion.matches && booting) finishBoot();
   });
 
   function addLine(text, command) {
@@ -321,7 +330,12 @@ function initializeTerminal(terminal) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const raw = input.value;
-    const command = raw.trim().toLowerCase();
+    const command = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (bootPending) finishBoot();
+    if (!command) return;
+    history.push(raw);
+    historyIndex = history.length;
+    draft = '';
     input.value = '';
 
     if (command === 'clear') {
@@ -333,101 +347,28 @@ function initializeTerminal(terminal) {
     const reply = command === 'ls' || command === 'projets'
       ? projects.join('\n')
       : Object.hasOwn(replies, command) ? replies[command] : command + TERMINAL_UNKNOWN;
-    if (command && reply) addLine(reply, false);
+    if (reply) addLine(reply, false);
     scrollToPrompt();
   });
-  terminal.addEventListener('click', () => input.focus({ preventScroll: true }));
-  void boot();
-}
-
-// Formulaire de contact
-function initializeContact(form) {
-  const messages = CONTACT_MESSAGES;
-  const endpoint = form.dataset.endpoint.trim();
-  const fieldset = form.querySelector('fieldset');
-  const fields = [...form.querySelectorAll('input, textarea')];
-  const submit = form.querySelector('button[type="submit"]');
-  const feedback = form.querySelector('[role="status"] p');
-  const sendLabel = submit.textContent;
-  let pending = false;
-
-  function showFieldError(field, invalid) {
-    const error = form.querySelector('#error-' + field.name);
-    field.setAttribute('aria-invalid', String(invalid));
-    error.hidden = !invalid;
-    if (invalid) field.setAttribute('aria-describedby', error.id);
-    else field.removeAttribute('aria-describedby');
-  }
-
-  function showFeedback(text) {
-    feedback.textContent = text;
-    feedback.hidden = !text;
-  }
-
-  function setPending(value) {
-    pending = value;
-    fieldset.disabled = value;
-    form.setAttribute('aria-busy', String(value));
-    submit.textContent = value ? messages.sending : sendLabel;
-  }
-
-  async function send(values) {
-    if (!endpoint) {
-      await delay(600);
-      return;
-    }
-    if (!endpoint.startsWith('https://') && !/^\/(?!\/)/.test(endpoint)) {
-      throw new Error(messages.error);
-    }
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      signal: AbortSignal.timeout(15000),
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(values)
-    });
-    if (!response.ok) throw new Error(messages.error);
-  }
-
-  for (const field of fields) {
-    field.addEventListener('input', () => {
-      showFieldError(field, false);
-      showFeedback('');
-    });
-  }
-
-  form.addEventListener('submit', async event => {
+  input.addEventListener('keydown', event => {
+    const offset = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+    if (!offset || !history.length || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    if (pending) return;
-    const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
-    const invalidFields = [];
-    for (const field of fields) {
-      const value = values[field.name];
-      const invalid = value.length > field.maxLength || (field.type === 'email'
-        ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-        : value.length < field.minLength);
-      showFieldError(field, invalid);
-      if (invalid) invalidFields.push(field);
-    }
-    if (invalidFields.length) {
-      showFeedback(messages.invalid);
-      invalidFields[0].focus();
-      return;
-    }
-
-    setPending(true);
-    showFeedback(endpoint ? messages.sending : messages.loading);
-    try {
-      await send(values);
-      form.reset();
-      showFeedback(endpoint ? messages.success : messages.demoSuccess);
-    } catch {
-      showFeedback(messages.error);
-    } finally {
-      setPending(false);
-    }
+    if (historyIndex === history.length) draft = input.value;
+    historyIndex = Math.max(0, Math.min(history.length, historyIndex + offset));
+    input.value = history[historyIndex] ?? draft;
+    input.setSelectionRange(input.value.length, input.value.length);
   });
-  if (endpoint) document.querySelectorAll('[data-contact-demo]').forEach(notice => { notice.hidden = true; });
-  fieldset.disabled = false;
+  terminal.addEventListener('click', () => {
+    if (!window.getSelection()?.toString()) input.focus({ preventScroll: true });
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    void boot();
+  });
+  form.hidden = false;
+  observer.observe(terminal);
 }
 
 initializeHeader(document.querySelector('header'));
@@ -436,5 +377,18 @@ if (spotlight) initializeSpotlight(spotlight);
 document.querySelectorAll('.glitch-word').forEach(initializeGlitch);
 const terminal = document.querySelector('[data-terminal]');
 if (terminal) initializeTerminal(terminal);
-const contactForm = document.querySelector('[data-contact]');
-if (contactForm) initializeContact(contactForm);
+
+const copyEmail = document.querySelector('[data-copy-email]');
+if (copyEmail && navigator.clipboard) {
+  const email = document.querySelector('#adresse-email');
+  const status = document.querySelector('[data-copy-status]');
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      status.textContent = 'Adresse copiée.';
+    } catch {
+      status.textContent = 'Copie automatique indisponible. Sélectionnez l’adresse pour la copier.';
+    }
+  });
+}

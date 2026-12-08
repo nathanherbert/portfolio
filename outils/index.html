@@ -2,6 +2,8 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Les outils présents dans mes projets et mes laboratoires. Pour chacun : ce que j’en fais et dans quel contexte je l’utilise.">
     <meta property="og:title" content="Outils | Portfolio Nathan Herbert">
@@ -9,12 +11,16 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Portfolio Nathan Herbert">
+    <link rel="canonical" href="https://nathanherbert.github.io/portfolio/outils/">
+    <meta property="og:url" content="https://nathanherbert.github.io/portfolio/outils/">
+    <meta property="og:image" content="https://nathanherbert.github.io/portfolio/assets/apercu-portfolio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:alt" content="Accueil du portfolio de Nathan Herbert, étudiant en BTS SIO SISR en recherche d’alternance.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="theme-color" content="#f2efeb">
     <title>Outils | Portfolio Nathan Herbert</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/site.js" defer=""></script>
   </head>
@@ -22,15 +28,15 @@
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-paper">
       <a href="#main-content" class="skip-link">Aller au contenu</a>
       <div class="flex h-11 items-center justify-between gap-4 px-5 text-11px tracking-wide tablet-px-10">
-        <a class="shrink-0 font-medium hover-underline" href="../index.html">NATHAN·HERBERT</a>
+        <a class="shrink-0 font-medium hover-underline" href="../">NATHAN·HERBERT</a>
         <nav aria-label="Navigation principale" class="hidden items-center gap-5 desktop-flex header-navigation">
-          <a class="nav-link" href="../index.html">Accueil</a>
-          <a class="nav-link" href="../parcours/index.html">Parcours</a>
-          <a class="nav-link" href="../competences/index.html">Compétences</a>
-          <a aria-current="page" class="nav-link nav-active" href="../outils/index.html">Outils</a>
-          <a class="nav-link" href="../projets/index.html">Projets</a>
-          <a class="nav-link" href="../veille/index.html">Veille</a>
-          <a class="nav-link" href="../contact/index.html">Contact</a>
+          <a class="nav-link" href="../">Accueil</a>
+          <a class="nav-link" href="../parcours/">Parcours</a>
+          <a class="nav-link" href="../competences/">Compétences</a>
+          <a aria-current="page" class="nav-link nav-active" href="../outils/">Outils</a>
+          <a class="nav-link" href="../projets/">Projets</a>
+          <a class="nav-link" href="../veille/">Veille</a>
+          <a class="nav-link" href="../contact/">Contact</a>
         </nav>
         <span class="hidden shrink-0 tabular-nums text-muted small-inline desktop-hidden wide-inline">Île-de-France — <time data-clock=""></time></span>
         <button type="button" aria-expanded="false" aria-controls="mobile-navigation" class="border px-3 py-1 uppercase desktop-hidden" hidden="" data-label-closed="Menu" data-label-open="Fermer">Menu</button>
@@ -61,7 +67,7 @@
             <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Headers HTTP et manipulation de requêtes en CTF.</dd>
           </div>
           <div class="border-t py-5 first-no-border first-no-padding-top">
-            <dt class="text-15px font-medium">Root Me</dt>
+            <dt class="text-15px font-medium">Root-Me</dt>
             <dd class="mt-2 text-muted">Plateforme de challenges de sécurité.</dd>
             <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Laboratoire personnel : reconnaissance et challenges web.</dd>
           </div>
@@ -106,9 +112,19 @@
             <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Révisions TCP/IP et expérimentation dans mon homelab.</dd>
           </div>
           <div class="border-t py-5 first-no-border first-no-padding-top">
-            <dt class="text-15px font-medium">Machines virtuelles</dt>
+            <dt class="text-15px font-medium">VirtualBox et VMware</dt>
             <dd class="mt-2 text-muted">Environnements séparés sur une même machine.</dd>
             <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Tests de Kali, Ubuntu et autres distributions.</dd>
+          </div>
+          <div class="border-t py-5 first-no-border first-no-padding-top">
+            <dt class="text-15px font-medium">Wireshark</dt>
+            <dd class="mt-2 text-muted">Lire des captures et identifier les échanges entre client et serveur.</dd>
+            <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Analyse d’une capture FTP lors d’un challenge Root-Me.</dd>
+          </div>
+          <div class="border-t py-5 first-no-border first-no-padding-top">
+            <dt class="text-15px font-medium">Raspberry Pi</dt>
+            <dd class="mt-2 text-muted">Mini-ordinateur utilisé dans un projet scolaire en équipe.</dd>
+            <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Analyse du réseau local et bot Discord d’alerte.</dd>
           </div>
         </dl>
       </section>
@@ -118,7 +134,7 @@
           <div class="border-t py-5 first-no-border first-no-padding-top">
             <dt class="text-15px font-medium">Git / GitHub</dt>
             <dd class="mt-2 text-muted">Versionner le code et préparer sa publication.</dd>
-            <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Ce portfolio et sa future publication sur GitHub Pages.</dd>
+            <dd class="mt-3 text-12px"><span class="eyebrow mr-3">Contexte</span>Code du portfolio et publication sur GitHub Pages.</dd>
           </div>
           <div class="border-t py-5 first-no-border first-no-padding-top">
             <dt class="text-15px font-medium">React / TypeScript / Tailwind</dt>
@@ -144,20 +160,20 @@
       </section>
     </main>
     <footer class="site-footer">
-      <p class="eyebrow">Un stage, un projet, une question ?</p>
-      <a class="font-display mt-4 inline-block footer-title-size font-bold-display leading-tight tracking-tight underline decoration-1 underline-offset-8" href="../contact/index.html">Me contacter →</a>
-      <nav aria-label="Portfolio Nathan Herbert" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-5">
-        <a class="text-11px uppercase hover-underline" href="../index.html">Accueil</a>
-        <a class="text-11px uppercase hover-underline" href="../parcours/index.html">Parcours</a>
-        <a class="text-11px uppercase hover-underline" href="../competences/index.html">Compétences</a>
-        <a class="text-11px uppercase hover-underline" href="../outils/index.html">Outils</a>
-        <a class="text-11px uppercase hover-underline" href="../projets/index.html">Projets</a>
-        <a class="text-11px uppercase hover-underline" href="../veille/index.html">Veille</a>
-        <a class="text-11px uppercase hover-underline" href="../contact/index.html">Contact</a>
+      <p class="eyebrow">Une alternance, un stage, une question ?</p>
+      <a class="font-display mt-4 inline-block footer-title-size font-bold-display leading-tight tracking-tight underline decoration-1 underline-offset-8" href="../contact/">Me contacter →</a>
+      <nav aria-label="Navigation de pied de page" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-5">
+        <a class="text-11px uppercase hover-underline" href="../">Accueil</a>
+        <a class="text-11px uppercase hover-underline" href="../parcours/">Parcours</a>
+        <a class="text-11px uppercase hover-underline" href="../competences/">Compétences</a>
+        <a class="text-11px uppercase hover-underline" href="../outils/">Outils</a>
+        <a class="text-11px uppercase hover-underline" href="../projets/">Projets</a>
+        <a class="text-11px uppercase hover-underline" href="../veille/">Veille</a>
+        <a class="text-11px uppercase hover-underline" href="../contact/">Contact</a>
       </nav>
-      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t pt-4 text-10px tracking-wide text-muted">
+      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t pt-4 text-11px tracking-wide text-muted">
         <span>© 2026 NATHAN HERBERT</span>
-        <span>Composé en JetBrains Mono &amp; Inter — systèmes, réseaux et cybersécurité.</span>
+        <span>Hébergé sur GitHub Pages.</span>
       </div>
     </footer>
   </body>
