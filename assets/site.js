@@ -1,11 +1,12 @@
 // Textes des interactions
 const TERMINAL_REPLIES = {
-  "help": "commandes disponibles :\n  whoami                          qui je suis\n  cat /etc/formation              ma formation\n  systemctl status objectif       mon objectif\n  uptime                          ma progression\n  projets                         liste des projets\n  skills                          compétences principales\n  alternance                      mes disponibilités\n  contact                         comment me joindre\n  clear                           nettoyer le terminal\n\n↑ / ↓ : historique des commandes",
+  "help": "commandes disponibles :\n  whoami                          qui je suis\n  cat /etc/formation              ma formation\n  systemctl status objectif       mon objectif\n  uptime                          ma progression\n  projets                         liste des projets\n  skills                          compétences principales\n  badges                          badges obtenus\n  alternance                      mes disponibilités\n  contact                         comment me joindre\n  clear                           nettoyer le terminal\n\n↑ / ↓ : historique des commandes",
   "whoami": "nathan — étudiant en BTS SIO SISR.\nobjectif : administration systèmes et réseaux, avec un intérêt pour la cybersécurité.",
-  "cat /etc/formation": "BTS SIO option SISR — Lycée René-Descartes, Champs-sur-Marne",
+  "cat /etc/formation": "BTS SIO option SISR — Lycée René Descartes, Champs-sur-Marne",
   "systemctl status objectif": "● active — systèmes, réseaux et cybersécurité",
   "uptime": "apprentissage continu depuis la première ligne de bash",
   "skills": "linux · réseaux (osi, tcp/ip) · virtualisation · wireshark\nhtml/css · javascript · python (bases) · git",
+  "badges": "building effective human-agent teams — claude academy, déc. 2026\nclaude 101 — claude academy, déc. 2026\nlinux unhatched — cisco networking academy, oct. 2026\ndétails et vérification sur la page Compétences",
   "alternance": "alternance dès janvier 2027 via le CFA ITIS\nen entreprise le lundi, le mardi et un mercredi sur deux\nzone : paris / val-de-marne / champs-sur-marne / est parisien",
   "contact": "nathan.herbert.pro@gmail.com\nprofils et CV sur la page Contact",
   "sudo": "nathan n’est pas dans le fichier sudoers. Cet incident sera signalé.",
