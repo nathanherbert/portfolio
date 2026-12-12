@@ -211,6 +211,11 @@ a {
   min-width: 0;
 }
 
+.credential-list {
+  display: grid;
+  gap: 40px;
+}
+
 .credential {
   display: flex;
   align-items: flex-start;
@@ -219,6 +224,7 @@ a {
 
 .credential img {
   flex: none;
+  border-radius: 6px;
 }
 
 .credential h3 {
