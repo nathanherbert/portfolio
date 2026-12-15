@@ -25,6 +25,7 @@
     <script src="../../assets/site.js" defer=""></script>
   </head>
   <body>
+    <link rel="stylesheet" href="./galerie.css">
     <header class="fixed inset-x-0 top-0 z-50 border-b bg-paper">
       <a href="#main-content" class="skip-link">Aller au contenu</a>
       <div class="flex h-11 items-center justify-between gap-4 px-5 text-11px tracking-wide tablet-px-10">
@@ -53,12 +54,15 @@
         <p class="mt-5 text-11px uppercase tracking-wide">Projet personnel · ■ Fonctionnel · Décembre 2026</p>
       </div>
       <section class="editorial-section">
-        <h2 class="eyebrow">Hébergement et administration</h2>
+        <div>
+          <h2 class="eyebrow">Hébergement et administration</h2>
+          <img class="project-capture connected-apps mt-6" src="./applications.png" width="280" height="167" loading="lazy" alt="Applications connectées à OpenBot dans le menu « Vos apps » — Slack, Telegram et Google Drive.">
+        </div>
         <div>
           <p class="reading-copy">Pour que ces tâches s’exécutent même lorsque mon ordinateur est éteint, j’ai configuré un serveur privé virtuel (VPS) sous Ubuntu chez OVHcloud. J’y ai installé OpenBot, l’application qui me permet de donner des consignes à chaque agent et de planifier son travail.</p>
           <ul class="ruled-list mt-6">
             <li><strong>Côté serveur</strong> — Depuis le terminal de mon Mac, je me connecte à Ubuntu en SSH. Je peux vérifier l’état du service avec <code>sudo openbot status</code>. Quand je ferme la session, OpenBot continue de tourner sur le VPS.</li>
-            <li><strong>Côté application</strong> — Je consulte les comptes rendus dans OpenBot et j’ajuste les consignes des agents en fonction des résultats. J’ai aussi testé les échanges avec les agents sur Discord et Telegram.</li>
+            <li><strong>Côté application</strong> — J’ai connecté Slack, Telegram et Google Drive à OpenBot. J’ai aussi testé les échanges avec les agents sur Discord.</li>
           </ul>
         </div>
       </section>
@@ -89,6 +93,30 @@
             <li>Écarter les doublons et relever la date de chaque annonce.</li>
             <li>Conserver le lien vers la source pour que je puisse vérifier l’offre avant de postuler.</li>
           </ol>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Configuration de Kiwi</h2>
+        <div class="model-gallery">
+          <div class="model-intro">
+            <h3 class="section-title">Choisir un modèle</h3>
+            <p class="reading-copy mt-6">Pour Kiwi, j’ai choisi <span class="whitespace-nowrap">GPT-6.2-Sol</span> avec un niveau d’effort élevé. Si ce modèle est indisponible, OpenBot peut passer automatiquement à un modèle de secours.</p>
+            <p class="mt-6 text-muted" id="model-hint">Sélectionnez un outil pour voir les modèles proposés dans OpenBot.</p>
+          </div>
+          <div class="model-picker" role="radiogroup" aria-label="Captures des menus de modèles" aria-describedby="model-hint">
+            <input class="sr-only" type="radio" name="model" id="chatgpt" checked>
+            <label for="chatgpt">ChatGPT</label>
+            <img src="./chatgpt.png" width="373" height="518" loading="lazy" alt="Dans le menu ChatGPT, GPT-6.2-Sol est sélectionné avec un effort élevé et une vitesse standard.">
+            <input class="sr-only" type="radio" name="model" id="claude">
+            <label for="claude">Claude</label>
+            <img src="./claude.png" width="373" height="518" loading="lazy" alt="Le menu Claude propose plusieurs versions d’Opus, Sonnet, Haiku et Fable.">
+            <input class="sr-only" type="radio" name="model" id="gemini">
+            <label for="gemini">Gemini</label>
+            <img src="./gemini.png" width="365" height="395" loading="lazy" alt="Le menu Gemini présente les variantes Neon, Carbon et Hydrogen, ainsi que les options d’orchestration.">
+            <input class="sr-only" type="radio" name="model" id="opencode">
+            <label for="opencode">OpenCode</label>
+            <img src="./opencode.png" width="373" height="518" loading="lazy" alt="Le menu OpenCode répertorie les modèles disponibles gratuitement et le réglage de l’effort.">
+          </div>
         </div>
       </section>
       <section class="editorial-section">
