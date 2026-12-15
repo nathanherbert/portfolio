@@ -343,6 +343,8 @@ a {
   text-align: right;
 }
 
+.agent-capture { max-width: 286px; }
+
 .project-capture {
   display: block;
   width: 100%;

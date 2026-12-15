@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="J’ai installé OpenBot sur un VPS Ubuntu chez OVHcloud pour que mes agents puissent suivre l’actualité cyber et chercher des offres d’alternance même quand mon ordinateur est éteint.">
+    <meta property="og:title" content="OpenBot sur VPS | Portfolio Nathan Herbert">
+    <meta property="og:description" content="J’ai installé OpenBot sur un VPS Ubuntu chez OVHcloud pour que mes agents puissent suivre l’actualité cyber et chercher des offres d’alternance même quand mon ordinateur est éteint.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio Nathan Herbert">
+    <link rel="canonical" href="https://nathanherbert.github.io/portfolio/projets/openbot-vps/">
+    <meta property="og:url" content="https://nathanherbert.github.io/portfolio/projets/openbot-vps/">
+    <meta property="og:image" content="https://nathanherbert.github.io/portfolio/assets/apercu-portfolio.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:alt" content="Accueil du portfolio de Nathan Herbert, étudiant en BTS SIO SISR en recherche d’alternance.">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <meta name="theme-color" content="#f2efeb">
+    <title>OpenBot sur VPS | Portfolio Nathan Herbert</title>
+    <link rel="stylesheet" href="../../assets/style.css">
+    <script src="../../assets/site.js" defer=""></script>
+  </head>
+  <body>
+    <header class="fixed inset-x-0 top-0 z-50 border-b bg-paper">
+      <a href="#main-content" class="skip-link">Aller au contenu</a>
+      <div class="flex h-11 items-center justify-between gap-4 px-5 text-11px tracking-wide tablet-px-10">
+        <a class="shrink-0 font-medium hover-underline" href="../../">NATHAN·HERBERT</a>
+        <nav aria-label="Navigation principale" class="hidden items-center gap-5 desktop-flex header-navigation">
+          <a class="nav-link" href="../../">Accueil</a>
+          <a class="nav-link" href="../../parcours/">Parcours</a>
+          <a class="nav-link" href="../../competences/">Compétences</a>
+          <a class="nav-link" href="../../outils/">Outils</a>
+          <a aria-current="location" class="nav-link nav-active" href="../../projets/">Projets</a>
+          <a class="nav-link" href="../../veille/">Veille</a>
+          <a class="nav-link" href="../../contact/">Contact</a>
+        </nav>
+        <span class="hidden shrink-0 tabular-nums text-muted small-inline desktop-hidden wide-inline">Île-de-France — <time data-clock=""></time></span>
+        <button type="button" aria-expanded="false" aria-controls="mobile-navigation" class="border px-3 py-1 uppercase desktop-hidden" hidden="" data-label-closed="Menu" data-label-open="Fermer">Menu</button>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1" class="page-shell">
+      <div class="page-heading">
+        <p class="eyebrow">01 — BTS SIO SISR</p>
+        <h1 class="display-title">OpenBot sur VPS</h1>
+        <p class="page-intro">J’ai installé OpenBot sur un VPS Ubuntu chez OVHcloud pour que mes agents puissent suivre l’actualité cyber et chercher des offres d’alternance même quand mon ordinateur est éteint.</p>
+      </div>
+      <div class="page-heading border-t compact-section">
+        <a class="text-link" href="../../projets/">← Tous les projets</a>
+        <p class="mt-5 text-11px uppercase tracking-wide">Projet personnel · ■ Fonctionnel · Décembre 2026</p>
+      </div>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Du poste local au VPS</h2>
+        <div>
+          <p class="reading-copy">J’utilise deux accès au serveur privé virtuel (VPS). Le terminal me sert à administrer Ubuntu et l’application OpenBot à piloter mes agents.</p>
+          <ul class="ruled-list mt-6">
+            <li><strong>Côté serveur</strong> — Depuis le terminal de mon Mac, je me connecte à Ubuntu en SSH. Je peux vérifier l’état du service avec <code>sudo openbot status</code>. Quand je ferme la session, OpenBot continue de tourner sur le VPS.</li>
+            <li><strong>Côté application</strong> — J’ai relié OpenBot à mon serveur pour gérer les agents, programmer leurs routines et consulter les résultats. J’ai aussi testé les échanges avec OpenBot sur Discord et Telegram.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <div>
+          <h2 class="eyebrow">Transfert des agents</h2>
+          <img class="project-capture agent-capture mt-6" src="../../assets/openbot-agents.png" width="286" height="320" alt="Kiwi, Sentinelle, Trésor et Job dans l’interface d’OpenBot.">
+        </div>
+        <div>
+          <h3 class="section-title">De Grok Bot à OpenBot</h3>
+          <p class="reading-copy mt-6">J’ai utilisé le protocole de transfert d’OpenBot pour migrer mes agents depuis Grok Bot. J’ai ensuite défini les tâches à lancer automatiquement et celles que je préfère déclencher à la demande.</p>
+          <ul class="ruled-list mt-8">
+            <li><strong>Kiwi</strong> est mon assistant généraliste. Les jours ouvrés, il cherche aussi des offres d’alternance en BTS SIO SISR.</li>
+            <li><strong>Sentinelle</strong> prépare chaque matin une synthèse de l’actualité cyber et tech.</li>
+            <li><strong>Job</strong> recherche chaque jour des offres de jobs étudiants.</li>
+            <li><strong>Trésor</strong> rassemble les actualités financières du matin.</li>
+            <li><strong>Prof</strong> m’aide à réviser à la demande, notamment en systèmes et réseaux.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Une routine en détail</h2>
+        <div>
+          <h3 class="section-title">Ma recherche d’alternance</h3>
+          <p class="reading-copy mt-6">Une même annonce peut apparaître sur plusieurs sites. Pour éviter de la relire trois fois, j’ai précisé à Kiwi comment trier les résultats et ce que je voulais retrouver dans le compte rendu.</p>
+          <ol class="numbered-list mt-6">
+            <li>Repérer les offres qui correspondent à ma formation en systèmes et réseaux.</li>
+            <li>Écarter les doublons et relever la date de chaque annonce.</li>
+            <li>Conserver le lien vers la source pour que je puisse vérifier l’offre avant de postuler.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Suivi des ressources</h2>
+        <div>
+          <h3 class="section-title">Stockage et processus</h3>
+          <p class="reading-copy mt-6">Dans les réglages du serveur, je vérifie l’espace libre sur le disque et la place occupée par chaque agent. OpenBot distingue les espaces de travail, les téléchargements et les fichiers de discussion. Je peux ainsi repérer ce qui prend de la place sur le VPS.</p>
+          <p class="reading-copy mt-6">Je consulte aussi la liste des processus en arrière-plan pour savoir si un programme lancé par un agent tourne encore après la fin d’une conversation.</p>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Consommation des modèles</h2>
+        <div>
+          <p class="reading-copy">Dans l’onglet « Utilisation » d’OpenBot, je compare l’activité par agent, par jour et par modèle (Claude, Gemini et ChatGPT). Quand je repère un pic, je peux regarder quel agent a consommé le plus de jetons.</p>
+          <p class="reading-copy mt-6">Certaines sessions ChatGPT ne transmettent pas leur nombre de jetons à OpenBot. L’estimation du coût des appels aux API reste donc partielle.</p>
+        </div>
+      </section>
+      <section class="editorial-section">
+        <h2 class="eyebrow">Bilan</h2>
+        <div>
+          <p class="reading-copy">J’ai appris à vérifier une automatisation de bout en bout. Si un résumé manque, je commence par vérifier l’accès SSH et l’état d’OpenBot. Je consulte ensuite l’historique de la routine pour voir si elle s’est lancée et si elle a produit un compte rendu.</p>
+          <a class="text-link mt-6 inline-block" href="../../veille/#failles-critiques">Voir comment je vérifie une alerte cyber →</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="eyebrow">Une offre d’alternance ou une question ?</p>
+      <a class="font-display mt-4 inline-block footer-title-size font-bold-display leading-tight tracking-tight underline decoration-1 underline-offset-8" href="../../contact/">Me contacter →</a>
+      <nav aria-label="Navigation de pied de page" class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t pt-5">
+        <a class="text-11px uppercase hover-underline" href="../../">Accueil</a>
+        <a class="text-11px uppercase hover-underline" href="../../parcours/">Parcours</a>
+        <a class="text-11px uppercase hover-underline" href="../../competences/">Compétences</a>
+        <a class="text-11px uppercase hover-underline" href="../../outils/">Outils</a>
+        <a class="text-11px uppercase hover-underline" href="../../projets/">Projets</a>
+        <a class="text-11px uppercase hover-underline" href="../../veille/">Veille</a>
+        <a class="text-11px uppercase hover-underline" href="../../contact/">Contact</a>
+      </nav>
+      <div class="mt-10 flex flex-wrap justify-between gap-3 border-t pt-4 text-11px tracking-wide text-muted">
+        <span>© 2026 NATHAN HERBERT</span>
+        <span>Hébergé sur GitHub Pages.</span>
+      </div>
+    </footer>
+  </body>
+</html>

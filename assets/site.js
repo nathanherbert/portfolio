@@ -5,7 +5,7 @@ const TERMINAL_REPLIES = {
   "cat /etc/formation": "BTS SIO option SISR — Lycée René Descartes, Champs-sur-Marne",
   "systemctl status objectif": "● active — systèmes, réseaux et cybersécurité",
   "uptime": "apprentissage continu depuis la première ligne de bash",
-  "skills": "linux · réseaux (osi, tcp/ip) · virtualisation · wireshark\nhtml/css · javascript · python (bases) · git",
+  "skills": "linux · ssh · réseaux (osi, tcp/ip) · virtualisation · wireshark\nhtml/css · javascript · python (bases) · git",
   "badges": "building effective human-agent teams — claude academy, déc. 2026\nclaude 101 — claude academy, déc. 2026\nlinux unhatched — cisco networking academy, oct. 2026\ndétails et vérification sur la page Compétences",
   "alternance": "alternance dès janvier 2027 via le CFA ITIS\nen entreprise le lundi, le mardi et un mercredi sur deux\nzone : paris / val-de-marne / champs-sur-marne / est parisien",
   "contact": "nathan.herbert.pro@gmail.com\nprofils et CV sur la page Contact",
@@ -14,7 +14,7 @@ const TERMINAL_REPLIES = {
   "rm -rf /": "tentative détectée. loggée. jugée."
 };
 const TERMINAL_PROJECTS = [
-  "01/ homelab multifonction",
+  "01/ OpenBot sur VPS",
   "02/ ia locale pour la cyber",
   "03/ thinkpad sous linux",
   "04/ ubuntu + hyprland",
