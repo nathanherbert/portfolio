@@ -14,7 +14,7 @@ const TERMINAL_REPLIES = {
   "rm -rf /": "tentative détectée. loggée. jugée."
 };
 const TERMINAL_PROJECTS = [
-  "01/ OpenBot sur VPS",
+  "01/ Agents IA sur VPS",
   "02/ ia locale pour la cyber",
   "03/ thinkpad sous linux",
   "04/ ubuntu + hyprland",
