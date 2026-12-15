@@ -1,3 +1,22 @@
+.openbot-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: center;
+  justify-items: start;
+}
+
+.openbot-intro img {
+  grid-row: 1 / 4;
+  align-self: start;
+}
+
+@media (max-width: 600px) {
+  .openbot-intro { column-gap: 16px; }
+  .openbot-intro img { grid-row: 1; width: 52px; height: auto; }
+  .openbot-intro p, .openbot-intro a { grid-column: 1 / -1; }
+}
+
 .connected-apps {
   max-width: 280px;
 }

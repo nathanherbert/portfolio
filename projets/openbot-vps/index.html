@@ -47,7 +47,12 @@
       <div class="page-heading">
         <p class="eyebrow">01 — BTS SIO SISR</p>
         <h1 class="display-title">Agents IA sur VPS</h1>
-        <p class="page-intro">Chaque matin, un agent IA me résume l’actualité de la cybersécurité. Les jours ouvrés, un autre repère les offres d’alternance qui correspondent à mon BTS et écarte les doublons.</p>
+        <section class="openbot-intro mt-10" aria-labelledby="openbot-title">
+          <img src="./openbot.png" width="80" height="80" alt="">
+          <h2 class="section-title" id="openbot-title">OpenBot</h2>
+          <p class="reading-copy">Avec cette application, je crée des agents IA et je planifie leurs tâches. L’un me résume l’actualité cyber chaque matin. Un autre trie les offres d’alternance adaptées à mon BTS.</p>
+          <a class="text-link" href="https://openbot.run/fr">Découvrir OpenBot sur le site officiel →</a>
+        </section>
       </div>
       <div class="page-heading border-t compact-section">
         <a class="text-link" href="../../projets/">← Tous les projets</a>
@@ -59,7 +64,7 @@
           <img class="project-capture connected-apps mt-6" src="./applications.png" width="280" height="167" loading="lazy" alt="Applications connectées à OpenBot dans le menu « Vos apps » — Slack, Telegram et Google Drive.">
         </div>
         <div>
-          <p class="reading-copy">Pour que ces tâches s’exécutent même lorsque mon ordinateur est éteint, j’ai configuré un serveur privé virtuel (VPS) sous Ubuntu chez OVHcloud. J’y ai installé OpenBot, l’application qui me permet de donner des consignes à chaque agent et de planifier son travail.</p>
+          <p class="reading-copy">J’ai installé OpenBot sur un serveur privé virtuel (VPS) sous Ubuntu chez OVHcloud. Mes agents peuvent ainsi travailler même quand mon ordinateur est éteint.</p>
           <ul class="ruled-list mt-6">
             <li><strong>Côté serveur</strong> — Depuis le terminal de mon Mac, je me connecte à Ubuntu en SSH. Je peux vérifier l’état du service avec <code>sudo openbot status</code>. Quand je ferme la session, OpenBot continue de tourner sur le VPS.</li>
             <li><strong>Côté application</strong> — J’ai connecté Slack, Telegram et Google Drive à OpenBot. J’ai aussi testé les échanges avec les agents sur Discord.</li>
